@@ -25,6 +25,35 @@ Các lệnh kiểm tra:
 - `npm run typecheck`
 - `npm run build`
 
+## Deploy lên Vercel
+
+Vercel tự nhận diện Next.js; không cần thêm `vercel.json`. Khi tạo project,
+chọn repository chứa toàn bộ mã nguồn này, đặt Root Directory là thư mục có
+`package.json`, Framework Preset là Next.js và giữ lệnh build mặc định
+`npm run build`. `package-lock.json` đã có để Vercel cài đúng phiên bản package.
+
+Trong Project Settings → Environment Variables, cấu hình các biến sau cho môi
+trường Production (và Preview nếu cần):
+
+- `NEXT_PUBLIC_SITE_URL`: URL chính thức, ví dụ `https://ten-mien-cua-ban`.
+- `NEXT_PUBLIC_SUPABASE_URL`: URL project Supabase.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: publishable key của Supabase.
+- `SUPABASE_SECRET_KEY`: secret key mới đã rotate; chỉ dùng phía server, không
+  thêm tiền tố `NEXT_PUBLIC_`.
+- `CONTACT_RATE_LIMIT_SECRET`: chuỗi ngẫu nhiên tối thiểu 32 ký tự; có thể sinh
+  cục bộ bằng lệnh ở phần Cấu hình Supabase.
+
+Sau khi có domain Vercel, thêm `https://ten-mien-cua-ban/auth/callback` vào
+Supabase Authentication → URL Configuration → Redirect URLs và đặt Site URL
+đúng domain Production. Google OAuth được cấu hình trong Supabase Dashboard;
+không cần đưa Google client secret vào mã nguồn hoặc biến client của Vercel.
+Sau mỗi lần đổi environment variable, redeploy để áp dụng.
+
+**Lưu ý:** repository hiện chỉ có commit README; các file ứng dụng vẫn chưa được
+push lên GitHub. Vercel cần toàn bộ source (`app/`, `components/`, `lib/`,
+`public/`, `package.json`, `package-lock.json` và các cấu hình) để build. Không
+commit `.env.local` hay secret key.
+
 ## Cấu hình Supabase
 
 Project reference hiện được đặt trong `.vscode/mcp.json`. Mở workspace trong VS
@@ -44,10 +73,10 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 Giữ giá trị sinh ra trong `.env.local`; không gửi giá trị này cho người khác.
 
-Migration được quản lý bằng tệp trong `supabase/migrations`. Không áp dụng
-migration hoặc seed lên project hosted cho tới khi kiểm tra bản sao lưu và đích
-project. Lệnh `supabase db reset` chỉ dành cho database local và sẽ xóa dữ liệu
-local hiện có.
+Migration `20261223151645_storefront_security.sql` đã được áp dụng lên project
+Supabase thử nghiệm. Không chạy lại migration này hoặc `seed.sql` trên hosted
+project; thay đổi schema sau này phải tạo migration mới. Lệnh
+`supabase db reset` chỉ dành cho database local và sẽ xóa dữ liệu local hiện có.
 
 Để kiểm thử database local cần cài và khởi động Docker Desktop, sau đó chạy
 `npx supabase start`. Kiểm thử chính sách bằng `npx supabase test db`; sinh lại

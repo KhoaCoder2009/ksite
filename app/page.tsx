@@ -117,31 +117,41 @@ export default async function Home() {
           </div>
         </div>
 
-        <div
-            className="hero-world"
-        >
-            <span aria-hidden="true" className="hero-world-orbit hero-world-orbit-one" />
-            <span aria-hidden="true" className="hero-world-orbit hero-world-orbit-two" />
-            <span aria-hidden="true" className="hero-spark hero-spark-one">✦</span>
-            <span aria-hidden="true" className="hero-spark hero-spark-two">✦</span>
-            <div className="hero-greeting">
-              Xin chào!
-            </div>
-            <div className="hero-portrait-stage">
-              <Image
-                alt="Chân dung KRobo theo phong cách anime"
-                className="hero-portrait"
-                height={768}
-                preload
-                sizes="(max-width: 760px) 90vw, 450px"
-                src="/krobo-profile-cartoon.webp"
-                width={1251}
-              />
-            </div>
-            <div aria-hidden="true" className="hero-world-caption">
-              <span className="caption-dot" />
-              Góc nhỏ của KRobo
-            </div>
+        <div className="hero-world">
+          <span aria-hidden="true" className="hero-world-orbit hero-world-orbit-one" />
+          <span aria-hidden="true" className="hero-world-orbit hero-world-orbit-two" />
+          <svg
+            aria-hidden="true"
+            className="hero-spark hero-spark-one"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6L2 11.5l7.6-2.4L12 1.5Z" />
+          </svg>
+          <svg
+            aria-hidden="true"
+            className="hero-spark hero-spark-two"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path d="M12 2l2.2 7.3L21.5 11.5l-7.3 2.2L12 21l-2.2-7.3L2.5 11.5l7.3-2.2L12 2Z" />
+          </svg>
+          <div className="hero-greeting">Xin chào!</div>
+          <div className="hero-portrait-stage">
+            <Image
+              alt="Chân dung KRobo theo phong cách anime"
+              className="hero-portrait"
+              height={768}
+              preload
+              sizes="(max-width: 760px) 90vw, 450px"
+              src="/krobo-profile-cartoon.webp"
+              width={1251}
+            />
+          </div>
+          <div aria-hidden="true" className="hero-world-caption">
+            <span className="caption-dot" />
+            Góc nhỏ của KRobo
+          </div>
         </div>
       </section>
 
@@ -160,8 +170,8 @@ export default async function Home() {
                 chính thức sẽ được cập nhật sau.
               </p>
             </div>
-            <Link className="text-link" href="/contact">
-              Hỏi về sản phẩm
+            <Link className="text-link" href="/shop">
+              Mở cửa hàng
             </Link>
           </div>
 
@@ -214,6 +224,22 @@ export default async function Home() {
             </div>
           ) : (
             <div className="project-empty">
+              <span aria-hidden="true" className="empty-icon">
+                <svg fill="none" viewBox="0 0 24 24">
+                  <path
+                    d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <path
+                    d="M8.5 14.5l2.5-3 2.5 2.5 2-2 2.5 2.5"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="1.8"
+                  />
+                </svg>
+              </span>
               <strong>Sản phẩm nổi bật: [CẦN BỔ SUNG]</strong>
               <p>
                 Chưa có sản phẩm thật được xuất bản. Sản phẩm do quản trị viên
@@ -278,6 +304,15 @@ export default async function Home() {
             </div>
           ) : (
             <div className="project-empty">
+              <span aria-hidden="true" className="empty-icon empty-icon-mint">
+                <svg fill="none" viewBox="0 0 24 24">
+                  <path
+                    d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2h6a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                </svg>
+              </span>
               <strong>Danh sách dự án: [CẦN BỔ SUNG]</strong>
               <p>
                 Chưa có dự án thật nào được xuất bản. Không có dự án hoặc thành
@@ -322,7 +357,23 @@ export default async function Home() {
           <div className="faq-list">
             {questions.map((item) => (
               <details key={item.question}>
-                <summary>{item.question}</summary>
+                <summary>
+                  <span>{item.question}</span>
+                  <svg
+                    aria-hidden="true"
+                    className="faq-chevron"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M6 9l6 6 6-6"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                </summary>
                 <p>{item.answer}</p>
               </details>
             ))}

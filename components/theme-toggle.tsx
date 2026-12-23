@@ -33,7 +33,7 @@ export function ThemeToggle() {
     >
       <svg
         aria-hidden="true"
-        className="theme-icon"
+        className="theme-icon theme-icon-moon"
         fill="none"
         viewBox="0 0 24 24"
       >
@@ -42,7 +42,21 @@ export function ThemeToggle() {
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth="1.7"
+          strokeWidth="1.8"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        className="theme-icon theme-icon-sun"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeWidth="1.8"
         />
       </svg>
     </button>

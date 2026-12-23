@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeaderNav } from "@/components/header-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
@@ -11,12 +12,7 @@ export function SiteHeader() {
           </span>
           <span>KRobo</span>
         </Link>
-        <nav aria-label="Điều hướng chính" className="main-nav">
-          <Link href="/">Trang chủ</Link>
-          <Link href="/shop">Sản phẩm</Link>
-          <Link href="/about">Giới thiệu</Link>
-          <Link href="/contact">Liên hệ</Link>
-        </nav>
+        <HeaderNav />
         <div className="header-actions">
           <Link className="header-login" href="/sign-in">
             Đăng nhập

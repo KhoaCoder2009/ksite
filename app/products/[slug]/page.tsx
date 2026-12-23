@@ -7,7 +7,7 @@ import {
   isSupabaseConfigured,
 } from "@/lib/supabase/env";
 import { getProductBySlug } from "@/lib/products";
-import { createClient } from "@/lib/supabase/server";
+import { getPublicImageUrl } from "@/lib/public-data";
 import { formatVnd } from "@/lib/format";
 
 type ProductPageProps = {
@@ -77,11 +77,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const imageUrl = product.image_path
-    ? (await createClient())
-        .storage.from("product-images")
-        .getPublicUrl(product.image_path).data.publicUrl
-    : null;
+  const imageUrl = getPublicImageUrl(product.image_path);
 
   return (
     <div className="site-shell">

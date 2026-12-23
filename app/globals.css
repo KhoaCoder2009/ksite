@@ -496,6 +496,7 @@ button {
   width: min(84%, 390px);
   perspective: 1100px;
   transform-style: preserve-3d;
+  will-change: transform;
   animation: portrait-float 6.5s ease-in-out infinite;
 }
 
@@ -586,6 +587,7 @@ button {
   width: 2.15rem;
   height: 2.15rem;
   color: var(--primary);
+  will-change: transform, opacity;
 }
 
 .hero-spark-one {
@@ -1405,6 +1407,7 @@ button {
 .product-card {
   min-width: 0;
   overflow: hidden;
+  contain: layout style;
   border: 1px solid var(--border);
   border-radius: 24px 24px 24px 8px;
   background: var(--surface);
@@ -1619,6 +1622,7 @@ button {
 
 .project-card {
   overflow: hidden;
+  contain: layout style;
   border: 1.5px solid var(--border);
   border-radius: 24px 24px 24px 8px;
   background: var(--surface);

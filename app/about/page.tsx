@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { getPublicImageUrl, getPublishedProjects } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
@@ -9,30 +8,11 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  let projects: {
-    id: string;
-    name: string;
-    description: string;
-    image_path: string | null;
-    demo_url: string | null;
-    source_url: string | null;
-  }[] = [];
-  let projectsError = false;
-  const supabase = isSupabaseConfigured() ? await createClient() : null;
-
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("projects")
-      .select("id, name, description, image_path, demo_url, source_url")
-      .eq("is_published", true)
-      .order("display_order", { ascending: true });
-    if (error) {
-      console.error("About page projects query failed", error.code);
-      projectsError = true;
-    } else {
-      projects = data;
-    }
+  const { data: projects, error } = await getPublishedProjects();
+  if (error) {
+    console.error("About page projects query failed", error.code);
   }
+  const projectsError = Boolean(error);
 
   return (
     <div className="site-shell">
@@ -71,12 +51,7 @@ export default async function AboutPage() {
             ) : projects.length ? (
               <div className="about-project-list">
                 {projects.map((project) => {
-                  const imageUrl =
-                    project.image_path && supabase
-                      ? supabase.storage
-                          .from("product-images")
-                          .getPublicUrl(project.image_path).data.publicUrl
-                      : null;
+                  const imageUrl = getPublicImageUrl(project.image_path);
                   return (
                     <article className="about-project" key={project.id}>
                       {imageUrl ? (

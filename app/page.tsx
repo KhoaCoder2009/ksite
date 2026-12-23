@@ -1,7 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
+import {
+  getFeaturedProducts,
+  getPublicImageUrl,
+  getPublishedProjects,
+} from "@/lib/public-data";
 import { formatVnd } from "@/lib/format";
 
 const purchaseSteps = [
@@ -41,53 +44,21 @@ const questions = [
 ];
 
 export default async function Home() {
-  let featuredProducts: {
-    id: string;
-    slug: string;
-    name: string;
-    description: string;
-    image_path: string | null;
-    price_vnd: number;
-  }[] = [];
-  let projects: {
-    id: string;
-    slug: string;
-    name: string;
-    description: string;
-    image_path: string | null;
-    demo_url: string | null;
-  }[] = [];
-  let listingError = false;
-  const supabase = isSupabaseConfigured() ? await createClient() : null;
+  const [productsResult, projectsResult] = await Promise.all([
+    getFeaturedProducts(),
+    getPublishedProjects(3),
+  ]);
 
-  if (supabase) {
-    const [productsResult, projectsResult] = await Promise.all([
-      supabase
-        .from("products")
-        .select("id, slug, name, description, image_path, price_vnd")
-        .eq("is_published", true)
-        .eq("is_featured", true)
-        .order("created_at", { ascending: false })
-        .limit(3),
-      supabase
-        .from("projects")
-        .select("id, slug, name, description, image_path, demo_url")
-        .eq("is_published", true)
-        .order("display_order", { ascending: true })
-        .limit(3),
-    ]);
-
-    if (productsResult.error || projectsResult.error) {
-      console.error(
-        "Home page content query failed",
-        productsResult.error?.code ?? projectsResult.error?.code,
-      );
-      listingError = true;
-    } else {
-      featuredProducts = productsResult.data;
-      projects = projectsResult.data;
-    }
+  if (productsResult.error || projectsResult.error) {
+    console.error(
+      "Home page content query failed",
+      productsResult.error?.code ?? projectsResult.error?.code,
+    );
   }
+
+  const featuredProducts = productsResult.data;
+  const projects = projectsResult.data;
+  const listingError = Boolean(productsResult.error || projectsResult.error);
 
   return (
     <>
@@ -180,12 +151,7 @@ export default async function Home() {
           ) : featuredProducts.length ? (
             <div className="product-grid">
               {featuredProducts.map((product) => {
-                const imageUrl =
-                  product.image_path && supabase
-                    ? supabase.storage
-                        .from("product-images")
-                        .getPublicUrl(product.image_path).data.publicUrl
-                    : null;
+                const imageUrl = getPublicImageUrl(product.image_path);
                 return (
                   <article className="product-card" key={product.id}>
                     <Link
@@ -266,12 +232,7 @@ export default async function Home() {
           ) : projects.length ? (
             <div className="project-grid">
               {projects.map((project) => {
-                const imageUrl =
-                  project.image_path && supabase
-                    ? supabase.storage
-                        .from("product-images")
-                        .getPublicUrl(project.image_path).data.publicUrl
-                    : null;
+                const imageUrl = getPublicImageUrl(project.image_path);
                 return (
                   <article className="project-card" key={project.id}>
                     {imageUrl ? (

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/server";
@@ -93,6 +93,9 @@ export async function saveProductAction(formData: FormData) {
     console.error("Admin product save failed", result.error.code);
     redirect("/admin?error=save-product");
   }
+  updateTag("products");
+  updateTag(`product:${parsed.data.slug}`);
+  revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/shop");
   revalidatePath(`/products/${parsed.data.slug}`);
@@ -131,6 +134,8 @@ export async function saveProjectAction(formData: FormData) {
     console.error("Admin project save failed", result.error.code);
     redirect("/admin?error=save-project");
   }
+  updateTag("projects");
+  revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/about");
   redirect("/admin?notice=project-saved");
@@ -156,6 +161,8 @@ export async function deleteProductAction(formData: FormData) {
     console.error("Admin product deletion failed", error.code);
     redirect("/admin?error=delete-product");
   }
+  updateTag("products");
+  updateTag(`product:${parsed.data.slug}`);
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/shop");
@@ -178,6 +185,7 @@ export async function deleteProjectAction(formData: FormData) {
     console.error("Admin project deletion failed", error.code);
     redirect("/admin?error=delete-project");
   }
+  updateTag("projects");
   revalidatePath("/");
   revalidatePath("/about");
   revalidatePath("/admin");

@@ -93,10 +93,6 @@ export default async function Home() {
     <>
       <section className="site-shell hero" aria-labelledby="hero-title">
         <div>
-          <p className="hero-kicker">
-            <span aria-hidden="true" className="hero-kicker-dot" />
-            Portfolio & cửa hàng sản phẩm số
-          </p>
           <h1 id="hero-title">
             Những ý tưởng web, thành sản phẩm.
           </h1>
@@ -138,15 +134,17 @@ export default async function Home() {
           </svg>
           <div className="hero-greeting">Xin chào!</div>
           <div className="hero-portrait-stage">
-            <Image
-              alt="Chân dung KRobo theo phong cách anime"
-              className="hero-portrait"
-              height={768}
-              preload
-              sizes="(max-width: 760px) 90vw, 450px"
-              src="/krobo-profile-cartoon.webp"
-              width={1251}
-            />
+            <div className="hero-portrait-frame">
+              <Image
+                alt="Chân dung KRobo theo phong cách anime"
+                className="hero-portrait"
+                height={768}
+                preload
+                sizes="(max-width: 760px) 84vw, 390px"
+                src="/krobo-profile-cartoon.webp"
+                width={1251}
+              />
+            </div>
           </div>
           <div aria-hidden="true" className="hero-world-caption">
             <span className="caption-dot" />

@@ -458,13 +458,14 @@ button {
 .hero-world {
   position: relative;
   display: grid;
-  min-height: 470px;
+  min-height: 490px;
   place-items: center;
   isolation: isolate;
   overflow: hidden;
   border: 2px solid color-mix(in srgb, var(--primary) 25%, var(--border));
   border-radius: 48% 52% 43% 57% / 46% 43% 57% 54%;
   background: var(--soft);
+  padding: 3.5rem 2.75rem 4.75rem;
 }
 
 .hero-world::before,
@@ -492,7 +493,7 @@ button {
 .hero-portrait-stage {
   position: relative;
   z-index: 1;
-  width: min(90%, 450px);
+  width: min(84%, 390px);
   perspective: 1100px;
   transform-style: preserve-3d;
   animation: portrait-float 6.5s ease-in-out infinite;
@@ -501,47 +502,59 @@ button {
 .hero-portrait-stage::before {
   position: absolute;
   z-index: -1;
-  inset: 9px -12px -13px 12px;
-  border: 2px solid var(--foreground);
-  border-radius: 27px;
+  inset: 8px -10px -10px 10px;
+  border: 2px solid var(--ink-line);
+  border-radius: 26px;
   background: var(--butter);
-  box-shadow: 12px 14px 0 color-mix(in srgb, var(--primary) 36%, transparent);
+  box-shadow: 10px 12px 0 color-mix(in srgb, var(--primary) 34%, transparent);
   content: "";
-  transform: translateZ(-28px) rotate(3deg);
+  transform: translateZ(-28px) rotate(2.5deg);
 }
 
-.hero-portrait {
-  display: block;
+.hero-portrait-frame {
+  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border: 6px solid var(--surface);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 5px solid var(--surface);
   border-radius: 24px;
   box-shadow:
-    0 24px 42px color-mix(in srgb, var(--foreground) 25%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
-  object-fit: cover;
-  object-position: center;
-  transform: rotateY(-7deg) rotateX(3deg) rotateZ(-1.5deg) translateZ(24px);
+    0 22px 40px color-mix(in srgb, var(--foreground) 22%, transparent),
+    0 0 0 2px var(--ink-line);
+  background: var(--surface);
+  transform: rotateY(-6deg) rotateX(2.5deg) rotateZ(-1.2deg) translateZ(24px);
   transition: transform 350ms ease;
 }
 
-.hero-portrait-stage:hover .hero-portrait {
+.hero-portrait {
+  position: absolute;
+  top: -3%;
+  left: -10.5%;
+  display: block;
+  width: 127%;
+  max-width: none;
+  height: 110%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.hero-portrait-stage:hover .hero-portrait-frame {
   transform: rotateY(-2deg) rotateX(0) rotateZ(0) translateZ(36px) scale(1.015);
 }
 
 .hero-greeting {
   position: absolute;
   z-index: 2;
-  top: 15%;
-  right: 9%;
+  top: 10%;
+  right: 8%;
   border: 2px solid var(--ink-line);
   border-radius: 22px 22px 22px 5px;
   background: var(--butter);
   box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink-line) 24%, transparent);
   color: #1c1e38;
-  padding: 0.5rem 1rem;
+  padding: 0.45rem 0.95rem;
   font-family: var(--font-space-grotesk), "Segoe UI", sans-serif;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 650;
   transform: rotate(5deg);
 }
@@ -1945,8 +1958,8 @@ button {
     animation: none;
   }
 
-  .hero-portrait-stage:hover .hero-portrait {
-    transform: rotateY(-7deg) rotateX(3deg) rotateZ(-1.5deg) translateZ(24px);
+  .hero-portrait-stage:hover .hero-portrait-frame {
+    transform: rotateY(-6deg) rotateX(2.5deg) rotateZ(-1.2deg) translateZ(24px);
   }
 
   .button-primary:hover,

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Be_Vietnam_Pro } from "next/font/google";
 import {
   getFeaturedProducts,
   getPublicImageUrl,
@@ -7,6 +8,13 @@ import {
 } from "@/lib/public-data";
 import { formatVnd } from "@/lib/format";
 import { RetryButton } from "@/components/retry-button";
+
+const beVietnamPro = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam-pro",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  display: "swap",
+});
 
 const purchaseSteps = [
   {
@@ -62,68 +70,49 @@ export default async function Home() {
   const listingError = Boolean(productsResult.error || projectsResult.error);
 
   return (
-    <>
-      <section className="site-shell hero" aria-labelledby="hero-title">
-        <div>
-          <h1 id="hero-title">
-            Những ý tưởng web, thành sản phẩm.
-          </h1>
-          <p className="hero-copy">
-            Chào mừng đến xưởng sáng tạo của KRobo — nơi website mẫu và công cụ
-            số được giới thiệu bằng những nét riêng.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#san-pham">
-              Xem sản phẩm
-            </a>
-            <Link className="button button-secondary" href="/contact">
-              Liên hệ
-            </Link>
-          </div>
+    <div className={`home-page ${beVietnamPro.variable}`}>
+      <section className="home-hero" aria-labelledby="hero-title">
+        <div aria-hidden="true" className="home-hero-ambient">
+          <span className="home-hero-glow home-hero-glow-blue" />
+          <span className="home-hero-glow home-hero-glow-violet" />
+          <span className="home-hero-glow home-hero-glow-teal" />
         </div>
+        <div className="site-shell home-hero-inner">
+          <div className="home-hero-copy">
+            <p className="home-hero-label">KRobo / Portfolio cá nhân</p>
+            <h1 id="hero-title">Tôi tạo website và công cụ số.</h1>
+            <p className="home-hero-description">
+              Khám phá sản phẩm, dự án công khai và những gì KRobo đang xây dựng.
+            </p>
+            <div className="home-hero-actions">
+              <a className="button home-button-primary" href="#san-pham">
+                Xem sản phẩm
+              </a>
+              <Link className="button home-button-secondary" href="/contact">
+                Liên hệ
+              </Link>
+            </div>
+          </div>
 
-        <div className="hero-world">
-          <span aria-hidden="true" className="hero-world-orbit hero-world-orbit-one" />
-          <span aria-hidden="true" className="hero-world-orbit hero-world-orbit-two" />
-          <svg
-            aria-hidden="true"
-            className="hero-spark hero-spark-one"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6L2 11.5l7.6-2.4L12 1.5Z" />
-          </svg>
-          <svg
-            aria-hidden="true"
-            className="hero-spark hero-spark-two"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path d="M12 2l2.2 7.3L21.5 11.5l-7.3 2.2L12 21l-2.2-7.3L2.5 11.5l7.3-2.2L12 2Z" />
-          </svg>
-          <div className="hero-greeting">Xin chào!</div>
-          <div className="hero-portrait-stage">
-            <div className="hero-portrait-frame">
+          <div className="home-hero-art">
+            <div className="home-hero-image">
               <Image
                 alt="Chân dung KRobo theo phong cách anime"
-                className="hero-portrait"
+                className="home-hero-portrait"
                 height={768}
                 preload
-                sizes="(max-width: 760px) 84vw, 390px"
+                sizes="(max-width: 760px) 88vw, 540px"
                 src="/krobo-profile-cartoon.webp"
                 width={1251}
               />
             </div>
-          </div>
-          <div aria-hidden="true" className="hero-world-caption">
-            <span className="caption-dot" />
-            Góc nhỏ của KRobo
+            <p className="home-hero-caption">Góc sáng tạo của KRobo</p>
           </div>
         </div>
       </section>
 
       <section
-        className="section section-bordered"
+        className="section home-section home-featured-products"
         id="san-pham"
         aria-labelledby="products-heading"
       >
@@ -133,8 +122,7 @@ export default async function Home() {
               <p className="section-kicker">Cửa hàng</p>
               <h2 id="products-heading">Sản phẩm nổi bật</h2>
               <p>
-                Website mẫu và công cụ của KRobo. Danh mục, giá và bản demo
-                chính thức sẽ được cập nhật sau.
+                Website mẫu và công cụ số được KRobo giới thiệu tại cửa hàng.
               </p>
             </div>
             <Link className="text-link" href="/shop">
@@ -176,13 +164,12 @@ export default async function Home() {
                       )}
                     </Link>
                     <div className="product-card-body">
-                      <p className="product-category">Sản phẩm nổi bật</p>
                       <h3><Link href={`/products/${product.slug}`}>{product.name}</Link></h3>
                       <p className="product-card-description">{product.description}</p>
                       <div className="product-card-meta">
                         <strong>{formatVnd(product.price_vnd)}</strong>
-                        <Link className="text-link" href={`/products/${product.slug}`}>
-                          Chi tiết
+                        <Link className="button home-card-cta" href={`/products/${product.slug}`}>
+                          Xem chi tiết
                         </Link>
                       </div>
                     </div>
@@ -218,7 +205,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section-bordered" aria-labelledby="projects-heading">
+      <section className="section home-section home-featured-projects" aria-labelledby="projects-heading">
         <div className="site-shell">
           <div className="section-heading">
             <div>
@@ -293,7 +280,7 @@ export default async function Home() {
       </section>
 
       <section
-        className="section section-bordered"
+        className="section home-section home-process"
         aria-labelledby="steps-heading"
       >
         <div className="site-shell">
@@ -315,7 +302,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section-bordered" aria-labelledby="faq-heading">
+      <section className="section home-section home-faq" aria-labelledby="faq-heading">
         <div className="site-shell">
           <div className="section-heading">
             <div>
@@ -350,7 +337,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section-bordered">
+      <section className="section home-section home-contact">
         <div className="site-shell">
           <div className="contact-panel">
             <div>
@@ -366,6 +353,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

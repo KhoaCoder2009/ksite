@@ -39,14 +39,6 @@ export default function ContactPage() {
               <span>Facebook</span>
               <strong>DanzKhoaa</strong>
             </a>
-            <div className="contact-link">
-              <span>Zalo</span>
-              <strong>[CẦN BỔ SUNG]</strong>
-            </div>
-            <div className="contact-link">
-              <span>GitHub</span>
-              <strong>[CẦN BỔ SUNG]</strong>
-            </div>
           </div>
         </section>
 

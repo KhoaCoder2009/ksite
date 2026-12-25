@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { getSiteOrigin } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const baseUrl = getSiteOrigin();
 
-  return ["", "/about", "/contact"].map((path) => ({
+  return ["", "/about", "/shop", "/contact"].map((path) => ({
     url: new URL(path, baseUrl).toString(),
     lastModified: new Date(),
     changeFrequency: "monthly",

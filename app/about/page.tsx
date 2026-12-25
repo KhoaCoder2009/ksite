@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getPublicImageUrl, getPublishedProjects } from "@/lib/public-data";
+import { RetryButton } from "@/components/retry-button";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
-  description: "Thông tin cá nhân, kỹ năng và dự án của KRobo.",
+  description: "Portfolio và các dự án đã công khai của KRobo.",
 };
 
 export default async function AboutPage() {
@@ -12,86 +13,69 @@ export default async function AboutPage() {
   if (error) {
     console.error("About page projects query failed", error.code);
   }
-  const projectsError = Boolean(error);
-
   return (
     <div className="site-shell">
       <header className="page-heading">
         <p className="eyebrow">Giới thiệu</p>
         <h1>Xin chào, tôi là KRobo.</h1>
-        <p>
-          Tôi xây dựng portfolio và cửa hàng sản phẩm số này để giới thiệu
-          công việc của mình. Thông tin tiểu sử chi tiết: [CẦN BỔ SUNG]
-        </p>
+        <p>Portfolio cá nhân và các dự án đã công khai.</p>
       </header>
 
-      <div className="about-grid section">
-        <aside className="about-aside" aria-label="Thông tin cần bổ sung">
-          <div className="placeholder-panel">
-            <strong>Kỹ năng: [CẦN BỔ SUNG]</strong>
-            <p>Chưa có danh sách kỹ năng được cung cấp.</p>
+      <section aria-labelledby="about-projects" className="section content-block">
+        <h2 id="about-projects">Dự án</h2>
+        {error ? (
+          <div className="status-panel status-error" role="alert">
+            <p>
+              Không tải được danh sách dự án.
+              {error.code ? ` Mã lỗi Supabase: ${error.code}.` : ""}
+              {" "}Kiểm tra publishable key của môi trường đang chạy rồi thử lại.
+            </p>
+            <RetryButton cacheTags={["projects"]} />
           </div>
-          <div className="placeholder-panel">
-            <strong>Kinh nghiệm: [CẦN BỔ SUNG]</strong>
-            <p>Chưa có thông tin kinh nghiệm được cung cấp.</p>
-          </div>
-        </aside>
-
-        <div>
-          <section className="content-block">
-            <h2>Tiểu sử</h2>
-            <p>[CẦN BỔ SUNG]</p>
-          </section>
-          <section className="content-block">
-            <h2>Dự án</h2>
-            {projectsError ? (
-              <div className="status-panel status-error" role="alert">
-                Không tải được danh sách dự án. Hãy thử lại sau.
-              </div>
-            ) : projects.length ? (
-              <div className="about-project-list">
-                {projects.map((project) => {
-                  const imageUrl = getPublicImageUrl(project.image_path);
-                  return (
-                    <article className="about-project" key={project.id}>
-                      {imageUrl ? (
-                        <Image
-                          alt={`Ảnh dự án ${project.name}`}
-                          height={240}
-                          sizes="(max-width: 760px) 100vw, 40vw"
-                          src={imageUrl}
-                          width={400}
-                        />
+        ) : projects.length ? (
+          <div className="about-project-list">
+            {projects.map((project) => {
+              const imageUrl = getPublicImageUrl(project.image_path);
+              return (
+                <article className="about-project" key={project.id}>
+                  {imageUrl ? (
+                    <Image
+                      alt={`Ảnh dự án ${project.name}`}
+                      height={240}
+                      sizes="(max-width: 760px) 100vw, 40vw"
+                      src={imageUrl}
+                      width={400}
+                    />
+                  ) : (
+                    <div aria-hidden="true" className="project-card-placeholder" />
+                  )}
+                  <div>
+                    <h3>{project.name}</h3>
+                    <p>{project.description}</p>
+                    <div className="about-project-links">
+                      {project.demo_url ? (
+                        <a href={project.demo_url} rel="noreferrer" target="_blank">
+                          Bản demo
+                        </a>
                       ) : null}
-                      <div>
-                        <h3>{project.name}</h3>
-                        <p>{project.description}</p>
-                        <div className="about-project-links">
-                          {project.demo_url ? (
-                            <a href={project.demo_url} rel="noreferrer" target="_blank">
-                              Bản demo
-                            </a>
-                          ) : null}
-                          {project.source_url ? (
-                            <a href={project.source_url} rel="noreferrer" target="_blank">
-                              Mã nguồn
-                            </a>
-                          ) : null}
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            ) : (
-              <p>
-                Tên, mô tả, hình ảnh và liên kết dự án: [CẦN BỔ SUNG]. Không có
-                dự án hoặc thành tích nào được tự tạo trong trang này.
-              </p>
-            )}
-          </section>
-        </div>
-      </div>
+                      {project.source_url ? (
+                        <a href={project.source_url} rel="noreferrer" target="_blank">
+                          Mã nguồn
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="project-empty">
+            <strong>Chưa có dự án công khai.</strong>
+            <p>Dự án sẽ xuất hiện tại đây sau khi được xuất bản.</p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

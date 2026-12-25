@@ -1609,6 +1609,10 @@ button {
   gap: clamp(2rem, 6vw, 5rem);
 }
 
+.product-description-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .detail-list {
   padding-left: 1.2rem;
   color: var(--muted);

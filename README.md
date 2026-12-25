@@ -35,7 +35,7 @@ chọn repository chứa toàn bộ mã nguồn này, đặt Root Directory là 
 Trong Project Settings → Environment Variables, cấu hình các biến sau cho môi
 trường Production (và Preview nếu cần):
 
-- `NEXT_PUBLIC_SITE_URL`: URL chính thức, ví dụ `https://ten-mien-cua-ban`.
+- `NEXT_PUBLIC_SITE_URL`: `https://ksite-sliver.vercel.app` cho Production.
 - `NEXT_PUBLIC_SUPABASE_URL`: URL project Supabase.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: publishable key của Supabase.
 - `SUPABASE_SECRET_KEY`: secret key mới đã rotate; chỉ dùng phía server, không
@@ -49,10 +49,9 @@ Supabase Authentication → URL Configuration → Redirect URLs và đặt Site 
 không cần đưa Google client secret vào mã nguồn hoặc biến client của Vercel.
 Sau mỗi lần đổi environment variable, redeploy để áp dụng.
 
-**Lưu ý:** repository hiện chỉ có commit README; các file ứng dụng vẫn chưa được
-push lên GitHub. Vercel cần toàn bộ source (`app/`, `components/`, `lib/`,
-`public/`, `package.json`, `package-lock.json` và các cấu hình) để build. Không
-commit `.env.local` hay secret key.
+Với lỗi HTTP 401 khi tải danh sách dự án hoặc sản phẩm, kiểm tra URL và
+publishable key trong Vercel có cùng thuộc project Supabase đang dùng hay không.
+Mã lỗi được hiển thị trên trang để phân biệt lỗi cấu hình với danh sách rỗng.
 
 ## Cấu hình Supabase
 

@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteOrigin } from "@/lib/site-url";
 
 export type AuthActionState = {
   error?: string;
@@ -55,14 +56,6 @@ function getSafeNextPath(value: string | undefined) {
   } catch {
     return "/account";
   }
-}
-
-function getSiteUrl() {
-  const value = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!value) {
-    throw new Error("NEXT_PUBLIC_SITE_URL is not configured.");
-  }
-  return new URL(value).origin;
 }
 
 function getFormString(formData: FormData, key: string) {
@@ -123,7 +116,7 @@ export async function signUpAction(
   let siteUrl: string;
   try {
     supabase = await createClient();
-    siteUrl = getSiteUrl();
+    siteUrl = getSiteOrigin();
   } catch (error) {
     console.error("Supabase sign-up configuration error", error);
     return { error: "Chưa cấu hình Supabase hoặc URL website." };
@@ -157,7 +150,7 @@ export async function googleSignInAction(formData: FormData): Promise<void> {
   let siteUrl: string;
   try {
     supabase = await createClient();
-    siteUrl = getSiteUrl();
+    siteUrl = getSiteOrigin();
   } catch (error) {
     console.error("Google sign-in configuration error", error);
     redirect("/sign-in?error=configuration");
@@ -192,7 +185,7 @@ export async function requestPasswordResetAction(
   let siteUrl: string;
   try {
     supabase = await createClient();
-    siteUrl = getSiteUrl();
+    siteUrl = getSiteOrigin();
   } catch (error) {
     console.error("Password reset configuration error", error);
     return { error: "Chưa cấu hình Supabase hoặc URL website." };
@@ -206,6 +199,9 @@ export async function requestPasswordResetAction(
   );
   if (error) {
     console.error("Password reset request failed", error.code);
+    return {
+      error: "Không gửi được liên kết đặt lại mật khẩu. Hãy thử lại sau.",
+    };
   }
 
   return {

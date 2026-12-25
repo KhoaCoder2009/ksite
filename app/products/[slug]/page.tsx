@@ -9,10 +9,15 @@ import {
 import { getProductBySlug } from "@/lib/products";
 import { getPublicImageUrl } from "@/lib/public-data";
 import { formatVnd } from "@/lib/format";
+import { RetryButton } from "@/components/retry-button";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+function hasPublishedValue(value: string | null | undefined) {
+  return Boolean(value?.trim() && value.trim() !== "[CẦN BỔ SUNG]");
+}
 
 export async function generateMetadata({
   params,
@@ -68,7 +73,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     return (
       <div className="site-shell section">
         <div className="status-panel status-error" role="alert">
-          Không tải được chi tiết sản phẩm. Hãy thử tải lại trang.
+          <p>
+            Không tải được chi tiết sản phẩm.
+            {error.code ? ` Mã lỗi: ${error.code}.` : ""}
+          </p>
+          <RetryButton cacheTags={["products"]} />
         </div>
       </div>
     );
@@ -77,6 +86,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const features = product.features.filter(hasPublishedValue);
+  const technologies = product.technologies.filter(hasPublishedValue);
   const imageUrl = getPublicImageUrl(product.image_path);
 
   return (
@@ -100,7 +111,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             />
           ) : (
             <div className="product-detail-placeholder">
-              Ảnh sản phẩm [CẦN BỔ SUNG]
+              Chưa có ảnh sản phẩm
             </div>
           )}
         </div>
@@ -122,16 +133,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <dt>Phiên bản</dt>
               <dd>{product.version}</dd>
             </div>
-            <div>
-              <dt>Giấy phép</dt>
-              <dd>{product.license}</dd>
-            </div>
-            <div>
-              <dt>Yêu cầu cài đặt</dt>
-              <dd>
-                {product.installation_requirements || "[CẦN BỔ SUNG]"}
-              </dd>
-            </div>
+            {hasPublishedValue(product.license) ? (
+              <div>
+                <dt>Giấy phép</dt>
+                <dd>{product.license}</dd>
+              </div>
+            ) : null}
+            {hasPublishedValue(product.installation_requirements) ? (
+              <div>
+                <dt>Yêu cầu cài đặt</dt>
+                <dd>{product.installation_requirements}</dd>
+              </div>
+            ) : null}
           </dl>
           {product.demo_url ? (
             <a
@@ -142,40 +155,46 @@ export default async function ProductPage({ params }: ProductPageProps) {
             >
               Xem bản demo
             </a>
-          ) : (
-            <p className="form-note">Bản demo: [CẦN BỔ SUNG]</p>
-          )}
+          ) : null}
         </article>
       </div>
 
       <section className="section section-bordered">
-        <div className="product-description-grid">
+        <div
+          className={
+            features.length || technologies.length
+              ? "product-description-grid"
+              : "product-description-grid product-description-grid-single"
+          }
+        >
           <div className="content-block">
             <h2>Mô tả</h2>
             <p>{product.long_description || product.description}</p>
           </div>
-          <div className="content-block">
-            <h2>Tính năng</h2>
-            {product.features.length > 0 ? (
-              <ul className="detail-list">
-                {product.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            ) : (
-              <p>[CẦN BỔ SUNG]</p>
-            )}
-            <h2>Công nghệ</h2>
-            {product.technologies.length > 0 ? (
-              <ul className="tag-list">
-                {product.technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
-                ))}
-              </ul>
-            ) : (
-              <p>[CẦN BỔ SUNG]</p>
-            )}
-          </div>
+          {features.length || technologies.length ? (
+            <div className="content-block">
+              {features.length > 0 ? (
+                <>
+                  <h2>Tính năng</h2>
+                  <ul className="detail-list">
+                    {features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {technologies.length > 0 ? (
+                <>
+                  <h2>Công nghệ</h2>
+                  <ul className="tag-list">
+                    {technologies.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
     </div>

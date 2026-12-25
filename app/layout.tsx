@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fredoka, Nunito_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { getSiteOrigin } from "@/lib/site-url";
 import "./globals.css";
 
 const nunitoSans = Nunito_Sans({
@@ -15,9 +16,7 @@ const fredoka = Fredoka({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  ),
+  metadataBase: new URL(getSiteOrigin()),
   title: {
     default: "KRobo — Portfolio và cửa hàng sản phẩm số",
     template: "%s | KRobo",
@@ -28,6 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     siteName: "KRobo",
+    url: getSiteOrigin(),
     title: "KRobo — Portfolio và cửa hàng sản phẩm số",
     description:
       "Portfolio cá nhân và cửa hàng website mẫu, công cụ do KRobo phát triển.",
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     title: "KRobo — Portfolio và cửa hàng sản phẩm số",
     description:
       "Portfolio cá nhân và cửa hàng website mẫu, công cụ do KRobo phát triển.",
+    images: ["/opengraph-image"],
   },
 };
 

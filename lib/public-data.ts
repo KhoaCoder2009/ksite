@@ -10,7 +10,7 @@ export async function getFeaturedProducts() {
   cacheTag("products");
 
   if (!isSupabaseConfigured()) {
-    return { data: [], error: null };
+    return { data: [], error: { code: "SUPABASE_NOT_CONFIGURED" } };
   }
 
   const supabase = createPublicClient();
@@ -31,7 +31,7 @@ export async function getPublishedProjects(limit?: number) {
   cacheTag("projects");
 
   if (!isSupabaseConfigured()) {
-    return { data: [], error: null };
+    return { data: [], error: { code: "SUPABASE_NOT_CONFIGURED" } };
   }
 
   const supabase = createPublicClient();

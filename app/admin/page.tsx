@@ -13,6 +13,7 @@ import {
 import { AdminVersionUploadForm } from "@/components/admin-version-upload-form";
 import { AdminImageUploadForm } from "@/components/admin-image-upload-form";
 import { AdminDeleteForm } from "@/components/admin-delete-form";
+import { RetryButton } from "@/components/retry-button";
 
 export const metadata: Metadata = {
   title: "Quản trị",
@@ -441,6 +442,7 @@ export default async function AdminPage({
         <div className="status-panel status-error" role="alert">
           Không tải được dữ liệu quản trị. Hãy kiểm tra quyền quản trị và
           migration.
+          <RetryButton />
         </div>
       </div>
     );
@@ -574,7 +576,12 @@ export default async function AdminPage({
             <ProjectFields />
           </form>
         </details>
-        {projects.map((project) => (
+        {projects.length === 0 ? (
+          <div className="project-empty">
+            <strong>Chưa có dự án.</strong>
+            <p>Tạo dự án thật trước khi xuất bản.</p>
+          </div>
+        ) : projects.map((project) => (
           <details className="admin-editor" key={project.id}>
             <summary>
               <span>{project.name}</span>
@@ -641,13 +648,17 @@ export default async function AdminPage({
               <tr><th scope="col">Tên hiển thị</th><th scope="col">Mã tài khoản</th><th scope="col">Vai trò</th></tr>
             </thead>
             <tbody>
-              {profiles.map((profile) => (
-                <tr key={profile.id}>
-                  <td>{profile.full_name || "[Chưa có tên]"}</td>
-                  <td><code>{profile.id.slice(0, 8)}</code></td>
-                  <td>{profile.role}</td>
-                </tr>
-              ))}
+              {profiles.length ? (
+                profiles.map((profile) => (
+                  <tr key={profile.id}>
+                    <td>{profile.full_name || "Chưa có tên"}</td>
+                    <td><code>{profile.id.slice(0, 8)}</code></td>
+                    <td>{profile.role}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr><td colSpan={3}>Chưa có tài khoản khách hàng.</td></tr>
+              )}
             </tbody>
           </table>
         </div>

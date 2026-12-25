@@ -12,11 +12,20 @@ const contactSchema = z.object({
 
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).origin !== new URL(request.url).origin) {
-    return NextResponse.json(
-      { error: "Yêu cầu không hợp lệ." },
-      { status: 403 },
-    );
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) {
+        return NextResponse.json(
+          { error: "Yêu cầu không hợp lệ." },
+          { status: 403 },
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { error: "Yêu cầu không hợp lệ." },
+        { status: 403 },
+      );
+    }
   }
 
   let payload: unknown;

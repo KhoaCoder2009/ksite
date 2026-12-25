@@ -1,15 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionLock = useRef(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    if (submissionLock.current) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    submissionLock.current = true;
     setIsSubmitting(true);
     setStatus("");
 
@@ -35,11 +40,12 @@ export function ContactForm() {
       }
 
       setStatus(result.message);
-      event.currentTarget.reset();
+      form.reset();
     } catch (error) {
       console.error("Contact form request failed", error);
       setStatus("Không kết nối được. Hãy thử lại hoặc gửi email trực tiếp.");
     } finally {
+      submissionLock.current = false;
       setIsSubmitting(false);
     }
   }
@@ -75,6 +81,7 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           maxLength={4000}
+          minLength={10}
           name="message"
           placeholder="Bạn muốn trao đổi điều gì?…"
           required

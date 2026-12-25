@@ -4,6 +4,7 @@ import { signOutAction } from "@/lib/auth/actions";
 import { requireUser } from "@/lib/auth/server";
 import { formatVnd } from "@/lib/format";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { RetryButton } from "@/components/retry-button";
 
 export const metadata: Metadata = {
   title: "Tài khoản",
@@ -61,6 +62,7 @@ export default async function AccountPage() {
         {error ? (
           <div className="status-panel status-error" role="alert">
             Không tải được đơn hàng. Hãy thử tải lại trang.
+            <RetryButton />
           </div>
         ) : orders.length === 0 ? (
           <div className="project-empty">

@@ -5,18 +5,24 @@ import { z } from "zod";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { formatVnd } from "@/lib/format";
+import { RetryButton } from "@/components/retry-button";
 
 export const metadata: Metadata = {
   title: "Cửa hàng",
   description: "Tìm và lọc website mẫu cùng công cụ số do KRobo phát triển.",
 };
 
+const optionalPriceFilter = z.preprocess(
+  (value) => (value === "" || value === undefined ? undefined : value),
+  z.coerce.number().int().min(0).optional(),
+);
+
 const filtersSchema = z
   .object({
     q: z.string().trim().max(80).optional(),
     category: z.enum(["website_template", "tool", "all"]).optional(),
-    min: z.coerce.number().int().min(0).optional(),
-    max: z.coerce.number().int().min(0).optional(),
+    min: optionalPriceFilter,
+    max: optionalPriceFilter,
     sort: z.enum(["newest", "price_asc", "price_desc"]).optional(),
     page: z.coerce.number().int().min(1).max(1000).optional(),
   })
@@ -135,8 +141,11 @@ export default async function ShopPage({
     return (
       <div className="site-shell section">
         <div className="status-panel status-error" role="alert">
-          Không tải được danh sách sản phẩm. Kiểm tra cấu hình Supabase và
-          migration rồi tải lại trang.
+          <p>
+            Không tải được danh sách sản phẩm. Kiểm tra cấu hình Supabase và
+            migration rồi tải lại trang. Mã lỗi: {error.code}.
+          </p>
+          <RetryButton />
         </div>
       </div>
     );
@@ -255,7 +264,7 @@ export default async function ShopPage({
                       width={640}
                     />
                   ) : (
-                    <span>Ảnh sản phẩm [CẦN BỔ SUNG]</span>
+                    <span>Chưa có ảnh sản phẩm</span>
                   )}
                 </Link>
                 <div className="product-card-body">

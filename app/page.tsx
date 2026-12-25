@@ -6,6 +6,7 @@ import {
   getPublishedProjects,
 } from "@/lib/public-data";
 import { formatVnd } from "@/lib/format";
+import { RetryButton } from "@/components/retry-button";
 
 const purchaseSteps = [
   {
@@ -70,9 +71,6 @@ export default async function Home() {
           <p className="hero-copy">
             Chào mừng đến xưởng sáng tạo của KRobo — nơi website mẫu và công cụ
             số được giới thiệu bằng những nét riêng.
-          </p>
-          <p className="hero-note">
-            Khẩu hiệu: <strong>[CẦN BỔ SUNG]</strong>
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#san-pham">
@@ -146,7 +144,13 @@ export default async function Home() {
 
           {listingError ? (
             <div className="status-panel status-error" role="alert">
-              Không tải được nội dung nổi bật. Vui lòng thử lại sau.
+              <p>
+                Không tải được nội dung nổi bật.
+                {productsResult.error?.code || projectsResult.error?.code
+                  ? ` Mã lỗi: ${productsResult.error?.code ?? projectsResult.error?.code}.`
+                  : ""}
+              </p>
+              <RetryButton cacheTags={["products", "projects"]} />
             </div>
           ) : featuredProducts.length ? (
             <div className="product-grid">
@@ -168,7 +172,7 @@ export default async function Home() {
                           width={640}
                         />
                       ) : (
-                        <span>Ảnh sản phẩm [CẦN BỔ SUNG]</span>
+                        <span>Chưa có ảnh sản phẩm</span>
                       )}
                     </Link>
                     <div className="product-card-body">
@@ -204,7 +208,7 @@ export default async function Home() {
                   />
                 </svg>
               </span>
-              <strong>Sản phẩm nổi bật: [CẦN BỔ SUNG]</strong>
+              <strong>Chưa có sản phẩm nổi bật.</strong>
               <p>
                 Chưa có sản phẩm thật được xuất bản. Sản phẩm do quản trị viên
                 tạo sẽ xuất hiện tại đây sau khi được duyệt.
@@ -227,7 +231,13 @@ export default async function Home() {
           </div>
           {listingError ? (
             <div className="status-panel status-error" role="alert">
-              Không tải được danh sách dự án. Vui lòng thử lại sau.
+              <p>
+                Không tải được danh sách dự án.
+                {projectsResult.error?.code
+                  ? ` Mã lỗi: ${projectsResult.error.code}.`
+                  : ""}
+              </p>
+              <RetryButton cacheTags={["projects"]} />
             </div>
           ) : projects.length ? (
             <div className="project-grid">
@@ -245,7 +255,7 @@ export default async function Home() {
                       />
                     ) : (
                       <div className="project-card-placeholder">
-                        Ảnh dự án [CẦN BỔ SUNG]
+                        Chưa có ảnh dự án
                       </div>
                     )}
                     <div className="product-card-body">
@@ -272,7 +282,7 @@ export default async function Home() {
                   />
                 </svg>
               </span>
-              <strong>Danh sách dự án: [CẦN BỔ SUNG]</strong>
+              <strong>Chưa có dự án công khai.</strong>
               <p>
                 Chưa có dự án thật nào được xuất bản. Không có dự án hoặc thành
                 tích nào được tự tạo.

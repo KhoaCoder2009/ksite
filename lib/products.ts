@@ -8,7 +8,7 @@ export async function getProductBySlug(slug: string) {
   cacheTag("products", `product:${slug}`);
 
   if (!isSupabaseConfigured()) {
-    return { data: null, error: null };
+    return { data: null, error: { code: "SUPABASE_NOT_CONFIGURED" } };
   }
 
   const supabase = createPublicClient();
